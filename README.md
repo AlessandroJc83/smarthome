@@ -19,7 +19,7 @@ Ouvre ensuite `http://127.0.0.1:5000`. Le mot de passe de démonstration `maison
 
 ## Héberger le site
 
-Le dépôt contient `render.yaml` pour créer un service web Python sur Render. Dans Render, crée un nouveau service Blueprint depuis le dépôt GitHub, puis définis `SMART_HOME_PASSWORD` avec un mot de passe personnel. Le site obtenu est accessible en HTTPS depuis les autres appareils. GitHub Pages seul ne suffit pas : cette application a besoin du serveur Flask pour conserver l'état et émettre les notifications push. Le stockage local des services Render gratuits est temporaire : après un redémarrage ou un déploiement, les abonnements push enregistrés dans le fichier local peuvent être perdus. Pour un usage fiable, prévoir un stockage persistant (disque ou base de données).
+Le dépôt contient `render.yaml` pour créer un service web Python sur Render. Génère d'abord les clés VAPID comme indiqué ci-dessous. Dans Render, crée ensuite un nouveau service Blueprint depuis le dépôt GitHub, puis renseigne `SMART_HOME_PASSWORD`, `VAPID_PUBLIC_KEY` (la clé publique générée) et `VAPID_SUBJECT` lorsqu'ils sont demandés. Le site obtenu est accessible en HTTPS depuis les autres appareils. GitHub Pages seul ne suffit pas : cette application a besoin du serveur Flask pour conserver l'état et émettre les notifications push. Le stockage local des services Render gratuits est temporaire : après un redémarrage ou un déploiement, les abonnements push enregistrés dans le fichier local peuvent être perdus. Pour un usage fiable, prévoir un stockage persistant (disque ou base de données).
 
 ## Notifications push sur le téléphone
 
@@ -30,7 +30,7 @@ python -m pip install -r requirements.txt
 python generer_cles_vapid.py
 ```
 
-Dans les réglages du service Render, renseigne `VAPID_PUBLIC_KEY` avec le contenu de `vapid_public_key.txt`, et `VAPID_SUBJECT` avec une adresse de contact (par exemple `mailto:toi@example.com`). Ajoute `vapid_private.pem` comme **Secret File** nommé `/etc/secrets/vapid_private.pem`, puis définis `VAPID_PRIVATE_KEY_FILE=/etc/secrets/vapid_private.pem`. Ne publie jamais la clé privée dans GitHub. Redéploie le service, ouvre son adresse HTTPS sur le téléphone et appuie sur **Notifications téléphone**. Autorise ensuite les notifications. Sur iPhone, ouvre le site avec Safari et ajoute-le à l'écran d'accueil avant d'activer les notifications.
+Dans les réglages du service Render, ajoute `vapid_private.pem` comme **Secret File** nommé `/etc/secrets/vapid_private.pem`, puis définis `VAPID_PRIVATE_KEY_FILE=/etc/secrets/vapid_private.pem`. Ne publie jamais la clé privée dans GitHub. Redéploie le service, ouvre son adresse HTTPS sur le téléphone et appuie sur **Notifications téléphone**. Autorise ensuite les notifications. Sur iPhone, ouvre le site avec Safari et ajoute-le à l'écran d'accueil avant d'activer les notifications.
 
 Pour vérifier le push, active l'alarme dans le tableau de bord, puis utilise **Simuler une intrusion**. Une intrusion simulée quand l'alarme est désactivée ne pousse pas de notification.
 
