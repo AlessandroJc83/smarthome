@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: smarthome-ciel
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.3
+      - key: FLASK_SECRET_KEY
+        generateValue: true
+      - key: SMART_HOME_PASSWORD
+        sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        sync: false
