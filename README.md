@@ -19,7 +19,7 @@ Ouvre ensuite `http://127.0.0.1:5000`. Le mot de passe de démonstration `maison
 
 ## Héberger le site
 
-Le dépôt contient `render.yaml` pour créer un service web Python sur Render. Dans Render, crée un nouveau service Blueprint depuis le dépôt GitHub, puis définis `SMART_HOME_PASSWORD` avec un mot de passe personnel. Le site obtenu est accessible en HTTPS depuis les autres appareils. GitHub Pages seul ne suffit pas : cette application a besoin du serveur Flask pour conserver l'état et émettre les notifications push.
+Le dépôt contient `render.yaml` pour créer un service web Python sur Render. Dans Render, crée un nouveau service Blueprint depuis le dépôt GitHub, puis définis `SMART_HOME_PASSWORD` avec un mot de passe personnel. Le site obtenu est accessible en HTTPS depuis les autres appareils. GitHub Pages seul ne suffit pas : cette application a besoin du serveur Flask pour conserver l'état et émettre les notifications push. Le stockage local des services Render gratuits est temporaire : après un redémarrage ou un déploiement, les abonnements push enregistrés dans le fichier local peuvent être perdus. Pour un usage fiable, prévoir un stockage persistant (disque ou base de données).
 
 ## Notifications push sur le téléphone
 
